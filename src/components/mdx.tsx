@@ -2,6 +2,7 @@ import { Step, Steps } from "fumadocs-ui/components/steps"
 import defaultMdxComponents from "fumadocs-ui/mdx"
 import type { MDXComponents } from "mdx/types"
 import { Badge } from "@/components/badge"
+import { ComparadorMetodos } from "@/components/comparador-metodos"
 import { FigmaDeck, YouTube } from "@/components/embed"
 import { Mermaid } from "@/components/mermaid"
 
@@ -10,6 +11,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
 		...defaultMdxComponents,
 		// Componentes customizados disponíveis em todos os MDX sem import explícito
 		Badge,
+		ComparadorMetodos,
 		FigmaDeck,
 		YouTube,
 		Mermaid,

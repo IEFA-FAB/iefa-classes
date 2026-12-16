@@ -1,0 +1,101 @@
+---
+title: Comparação de Métodos e Modelos
+description: A mesma série, o mesmo ajuste e as mesmas medidas para todos os métodos. Nenhum vence em tudo.
+icon: Scale
+---
+
+**Matérias**: [DATA201](/docs/cpaint/previsao-demanda/data201), [FCST201](/docs/cpaint/previsao-demanda/fcst201) e [REGR201](/docs/cpaint/previsao-demanda/regr201)  
+**Módulos**: 10, 11 e 12
+
+Perguntar "qual é o melhor método?" leva a uma resposta errada. A pergunta útil para o gestor é outra: **o que não se pode perder nesta série?** A altura de um pico de consumo, o momento de uma mudança de patamar ou a proteção contra um lançamento errado pedem métodos diferentes.
+
+## Regras de uma comparação justa
+
+<Steps>
+
+1. **Mesma série.** Todos os métodos recebem exatamente os mesmos dados.
+
+2. **Mesmo ajuste.** Uma média móvel de 3 períodos contra uma suavização com α = 0,1 compara parâmetros, não métodos. Aqui, cada parâmetro foi escolhido para que todos deixem passar aproximadamente a mesma parcela do ruído.
+
+3. **Mesmas medidas, definidas antes.** Escolher a métrica depois de ver o resultado favorece o método preferido do analista.
+
+4. **Uma linha de base.** O modelo ingênuo, que repete o último valor, mostra se o método mais elaborado compensa o trabalho.
+
+5. **Mais de um sorteio.** Uma vitória isolada pode ser sorte. O ruído é sorteado 40 vezes e conta-se em quantas cada método vence.
+
+</Steps>
+
+## 1. Suavizar: entender o que aconteceu
+
+A série simula 200 semanas de consumo de um item, com três situações: um **pico** temporário, um **degrau** (mudança permanente de patamar) e uma **anomalia** (um único valor atípico, como um erro de digitação).
+
+<ComparadorMetodos comparacao="suavizacao" />
+
+### O que observar
+
+- **Um sorteio engana.** No sorteio 1, com suavização Média, a mediana vence as três medidas. Nos 40 sorteios, ela tem a melhor altura do pico em apenas 3. A tabela ao final do quadro é a que sustenta a conclusão.
+- **A média móvel divide a anomalia pela janela.** Com n = 9, um valor 150 unidades acima do normal desloca a curva em 150 ÷ 9 ≈ 17 unidades.
+- **A mediana móvel quase ignora a anomalia** e mantém o degrau mais nítido, mas apara o pico. É a mesma robustez vista em [STAT101](/docs/cpaint/previsao-demanda/stat101).
+- **Savitzky-Golay preserva melhor a altura do pico**, porque ajusta uma curva em vez de uma média. Diante da anomalia, comporta-se como a média móvel.
+- **LOWESS praticamente descarta a anomalia**, pois reduz o peso dos pontos que destoam da vizinhança.
+- **A suavização exponencial tem as piores médias na suavização Média por um motivo:** é a única que não consulta o futuro.
+
+<Callout type="warn" title="Janela centrada não faz previsão">
+Média móvel centrada, mediana centrada, Savitzky-Golay e LOWESS usam semanas **posteriores** ao ponto calculado. Servem para analisar o histórico e decompor a série. Em previsão ou em painel de acompanhamento, esses dados ainda não existem.
+</Callout>
+
+<Callout title="O que é cobrado">
+Média móvel, suavização exponencial e mediana são calculadas em planilha. De Savitzky-Golay e LOWESS, basta saber para que servem e quando pedir a um analista que os utilize.
+</Callout>
+
+## 2. Prever: decidir a próxima semana
+
+Agora cada modelo só enxerga o passado. A série traz uma **anomalia**, um **novo patamar** (a unidade recebeu mais efetivo, por exemplo) e uma **tendência** de alta no final.
+
+<ComparadorMetodos comparacao="previsao" />
+
+### O que observar
+
+- **MMS, MMP e SES ficam atrás da tendência.** O viés positivo indica previsão abaixo da demanda real, semana após semana, o que conduz à ruptura. Trocar um pelo outro não resolve: falta ao modelo um termo de tendência.
+- **Ponderar não acelera a reação por si só.** Com o mesmo ruído restante, a MMP cobre o novo patamar praticamente no mesmo tempo que a MMS. Ela parece mais rápida quando é comparada com a mesma janela, situação em que também deixa passar mais ruído.
+- **Holt e a regressão móvel corrigem o viés**, mas cobram por isso. Depois do degrau, interpretam o salto como tendência e, por algumas semanas, preveem acima do novo patamar, o que gera excesso de estoque.
+- **A regressão tem o menor efeito máximo da anomalia e também o mais prolongado.** Com n = 22, o valor atípico permanece nas contas por 22 semanas. Na MMS com n = 5, sai depois de 5.
+- **A SES tem o menor MAD médio por margem pequena**, e é a mais afetada pela anomalia entre os modelos ajustados. Um único indicador esconde essa diferença.
+- **O ingênuo reage antes de todos** e tem erro maior que o dos demais, porque repete também o ruído.
+
+<Callout type="info" title="Teste a conclusão">
+Mude a suavização para **Forte**. O efeito da anomalia diminui em todos os modelos, mas a reação ao novo patamar fica mais lenta. Nenhum parâmetro melhora as duas medidas ao mesmo tempo.
+</Callout>
+
+## Como escolher
+
+| Situação na série | O que não se pode perder | Ponto de partida | Cuidado |
+| :--- | :--- | :--- | :--- |
+| Demanda estável com ruído | Estabilidade do pedido | SES ou MMS | Comparar com o ingênuo |
+| Lançamentos errados ou consumo atípico | Proteção contra o valor isolado | Mediana móvel para limpar o histórico antes de prever | Confirmar se o pico era erro ou operação real |
+| Mudança de efetivo, frota ou missão | Rapidez de reação | Janela curta ou α maior | Mais ruído na previsão |
+| Crescimento ou queda contínua | Ausência de viés | Holt ou regressão linear | Excesso logo após um degrau |
+| Pico que se repete todo ano | Altura e época do pico | [Índices sazonais](/docs/cpaint/previsao-demanda/fcst201#sazonalidade) | Nenhum modelo desta página trata sazonalidade |
+| Análise do histórico, sem previsão | Forma da curva | Média móvel centrada, Savitzky-Golay ou LOWESS | Não usar em tempo real |
+
+## Exercício
+
+Baixe a [série do sorteio 1](/comparacao_metodos_previsao.csv) (200 semanas). São os mesmos dados da seção 2 ao abrir a página, o que permite conferir os resultados da planilha.
+
+<Steps>
+
+1. Calcule as previsões do ingênuo, da MMS com n = 5 e da SES com α = 1/3 (a primeira semana inicia a SES). Compare o MAD das semanas 41 a 200 com os valores da página, na suavização **Média**.
+
+2. Calcule o viés das últimas 20 semanas. Qual seria a consequência para o estoque se a SES fosse mantida?
+
+3. Subtraia 150 da demanda da semana 61 e refaça as previsões. Qual foi a maior diferença em cada modelo? Quantas semanas o efeito durou na MMS?
+
+4. Use o Solver para encontrar o α que minimiza o MAD nas semanas 41 a 150. Aplique-o às semanas 151 a 200. O α ótimo do passado continuou bom?
+
+5. Redija uma recomendação de até cinco linhas ao chefe do almoxarifado: qual modelo adotar, o que se ganha e **o que se perde** com a escolha.
+
+</Steps>
+
+## Materiais de Consulta
+
+- Vídeo que inspirou a página: [5 Smoothing Methods](https://www.instagram.com/reel/Dg_4_Z6xwyy/), de Data Science Explained (em inglês). A série, os modelos de previsão e os resultados desta página são próprios.
