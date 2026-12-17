@@ -4,7 +4,9 @@ import type { MDXComponents } from "mdx/types"
 import { Badge } from "@/components/badge"
 import { ComparadorMetodos } from "@/components/comparador-metodos"
 import { FigmaDeck, YouTube } from "@/components/embed"
+import { ExplicacaoCausal } from "@/components/explicacao-causal"
 import { Mermaid } from "@/components/mermaid"
+import { SimuladorCausal } from "@/components/simulador-causal"
 
 export function getMDXComponents(components?: MDXComponents): MDXComponents {
 	return {
@@ -12,6 +14,8 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
 		// Componentes customizados disponíveis em todos os MDX sem import explícito
 		Badge,
 		ComparadorMetodos,
+		ExplicacaoCausal,
+		SimuladorCausal,
 		FigmaDeck,
 		YouTube,
 		Mermaid,

@@ -1,0 +1,84 @@
+---
+title: Inferência Causal
+description: O efeito de uma decisão é a diferença entre o que aconteceu e o que teria acontecido. A segunda parte nunca é observada.
+icon: GitFork
+---
+
+**Matérias**: [STAT101](/docs/cpaint/previsao-demanda/stat101) e [REGR201](/docs/cpaint/previsao-demanda/regr201)  
+**Módulo**: 5 (Correlação e Causalidade)
+
+O chefe do suprimento apresenta um levantamento: as OMs que adotaram a planilha de previsão tiveram, em média, quase cinco rupturas a menos no semestre. A conclusão parece óbvia, o método funciona. A pergunta que a estatística faz é outra: **quantas rupturas essas mesmas OMs teriam tido se não tivessem adotado o método?**
+
+## Passo a passo
+
+Avance com os botões. Depois do primeiro clique, as setas do teclado também funcionam.
+
+<ExplicacaoCausal />
+
+## Em resumo
+
+- **Resultados possíveis.** Cada OM carrega dois: as rupturas **com** o método e **sem** ele. O efeito na OM é a diferença entre os dois.
+- **Contrafactual.** É o resultado que não aconteceu. Nenhum volume de dados o revela para uma OM, e por isso Holland (1986) chamou a dificuldade de **problema fundamental da inferência causal**. A formulação vem de Jerzy Neyman, que em 1923 descreveu os resultados possíveis de cada parcela num experimento agrícola, e foi estendida por Donald Rubin a partir de 1974 para estudos sem experimento.
+- **Variável de confusão.** É o que influencia ao mesmo tempo quem recebe o tratamento e o resultado, como a equipe experiente. Com ela, a diferença entre os grupos mistura dois efeitos.
+- **Aleatorização.** O sorteio não deixa a equipe, nem nada mais, decidir quem adota. Em média, os grupos ficam parecidos em tudo, inclusive no que ninguém mediu.
+
+## Simulador
+
+As 40 OMs abaixo são simuladas. Ao contrário da realidade, o simulador conhece os dois resultados de cada OM, e por isso pode mostrar o efeito verdadeiro. Comece com **A OM escolhe** e tente estimar o efeito antes de mostrar o mundo que não aconteceu.
+
+<SimuladorCausal />
+
+### O que observar
+
+- **Quando a OM escolhe, a comparação exagera.** Em 200 rodadas, a diferença observada fica em média em −4,9 rupturas. O efeito verdadeiro é −1,7. Quase três vezes o que o método faz é atribuído a ele.
+- **Um método inútil parece funcionar.** Mude **O método** para **Não faz nada**. Com a OM escolhendo, a diferença observada continua perto de −3,1. Todo esse valor é o efeito da equipe.
+- **O sorteio equilibra os grupos.** Com **Sorteio**, as equipes experientes se dividem de forma parecida entre os dois lados, e a média das rodadas fica em −1,6 (ou 0,1 quando o método não faz nada). Um grupo passa a ser um bom contrafactual do outro.
+- **Um sorteio só também engana.** Na rodada 1 com sorteio, a diferença é −2,8. A aleatorização acerta em média, não em cada vez. Com 40 OMs, 90% das rodadas ficam entre −3,1 e −0,1. Mais OMs estreitam essa faixa.
+- **Comparar equipes do mesmo perfil corrige a confusão medida.** Com a OM escolhendo, a comparação dentro de cada perfil tem média de −1,7 nas rodadas em que os dois perfis têm OMs dos dois lados. O ajuste, porém, só alcança o que foi registrado. Se as OMs que adotam também têm mais efetivo ou um gestor mais atento, e isso não está na planilha, o viés continua. O sorteio equilibra também o que ninguém mediu.
+
+<Callout type="warn" title="Antes e depois também não basta">
+Comparar a mesma OM antes e depois da adoção parece resolver, porque a equipe é a mesma. Mas o semestre também mudou: efetivo, missão, orçamento e sazonalidade. Sem um grupo que não adotou no mesmo período, essas mudanças se confundem com o efeito do método.
+</Callout>
+
+## Prever não é explicar
+
+Para **prever**, correlação basta enquanto nada muda. Se o número de pedidos urgentes costuma subir antes de uma ruptura, ele é um bom sinal de alerta, mesmo sem causar nada. Para **decidir**, a pergunta é causal: o que acontece com as rupturas **se** o gestor mudar o método, o estoque de segurança ou o fornecedor? Proibir pedidos urgentes não evitaria nenhuma ruptura.
+
+O coeficiente da [regressão](/docs/cpaint/previsao-demanda/regr201) mede quanto $y$ varia junto com $x$. Ele só pode ser lido como efeito de $x$ se não houver outra causa misturada a $x$, como a equipe no simulador.
+
+| Como o dado foi produzido | O que a diferença mede | Cuidado |
+| :--- | :--- | :--- |
+| A OM escolheu adotar | Associação | Quem escolhe já é diferente de quem não escolhe |
+| Antes e depois na mesma OM | Associação | Tudo o que mudou no período entra na conta |
+| Comparação dentro do mesmo perfil | Efeito, se o perfil explicar toda a escolha | Fatores não registrados continuam misturados |
+| Ordem de implantação sorteada | Efeito médio | Uma rodada isolada varia; poucas OMs dão faixa larga |
+
+<Callout type="info" title="Implantar e medir ao mesmo tempo">
+Implantar um método em todas as OMs de uma vez elimina o grupo de comparação. Sortear a **ordem** da implantação, metade num semestre e metade no seguinte, mantém um grupo de comparação por um semestre sem negar o método a ninguém.
+</Callout>
+
+## Exercício
+
+Baixe a [tabela da rodada 1](/inferencia_causal_oms.csv) (40 OMs, a OM escolhe, o método reduz rupturas). São os mesmos dados do simulador ao abrir a página.
+
+<Steps>
+
+1. Calcule a média de rupturas de quem adotou e de quem não adotou, e a diferença. Confira com o simulador.
+
+2. Calcule a proporção de equipes experientes em cada grupo. Que parte da diferença do item 1 pode não ser do método?
+
+3. Com uma tabela dinâmica, calcule a diferença dentro de cada perfil de equipe. Faça a média das duas, ponderada pelo número de OMs de cada perfil, e compare com o efeito verdadeiro mostrado pelo simulador.
+
+4. Proponha um plano para implantar o método nas 40 OMs em dois semestres que permita medir o efeito. Quem começa primeiro, e por quê?
+
+5. Redija em até cinco linhas, para o chefe do suprimento, por que a frase "as OMs que adotaram tiveram menos rupturas" não prova que o método funciona.
+
+</Steps>
+
+## Materiais de Consulta
+
+- **HOLLAND, Paul W.** Statistics and Causal Inference. *Journal of the American Statistical Association*, v. 81, n. 396, p. 945-960, 1986. DOI: [10.1080/01621459.1986.10478354](https://doi.org/10.1080/01621459.1986.10478354).
+- **RUBIN, Donald B.** Estimating causal effects of treatments in randomized and nonrandomized studies. *Journal of Educational Psychology*, v. 66, n. 5, p. 688-701, 1974. DOI: [10.1037/h0037350](https://doi.org/10.1037/h0037350).
+- **SPLAWA-NEYMAN, Jerzy.** On the Application of Probability Theory to Agricultural Experiments. Essay on Principles. Section 9. *Statistical Science*, v. 5, n. 4, p. 465-472, 1990. Tradução do original de 1923. DOI: [10.1214/ss/1177012031](https://doi.org/10.1214/ss/1177012031).
+- **HERNÁN, Miguel A.; ROBINS, James M.** *[Causal Inference: What If](https://miguelhernan.org/whatifbook)*. Boca Raton: Chapman & Hall/CRC, 2020. Livro de acesso gratuito.
+- Vídeo que inspirou a página: [o problema fundamental da inferência causal](https://www.instagram.com/reel/DhBoVF2v_JI/), de Bruno Damásio. As OMs, os números e o simulador desta página são próprios.

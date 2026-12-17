@@ -46,7 +46,7 @@ export interface Comparacao {
 }
 
 // Gerador com semente (mulberry32): o mesmo número de sorteio dá sempre a mesma série
-function gerador(semente: number) {
+export function gerador(semente: number) {
 	let a = semente >>> 0
 	return () => {
 		a = (a + 0x6d2b79f5) >>> 0
