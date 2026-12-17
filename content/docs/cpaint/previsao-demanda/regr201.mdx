@@ -1,6 +1,6 @@
 ---
 title: REGR201 - Regressão Linear
-description: Dedução completa da regressão linear pelo método dos mínimos quadrados.
+description: Dedução completa da regressão linear pelo método dos mínimos quadrados e quando trocar a reta pela curva logística.
 icon: TrendingUp
 ---
 
@@ -299,8 +299,64 @@ $$
 Na prática, $x$ é o **período** (mês 1, mês 2, ...) e $y$ é a **demanda observada**. A regressão captura a **tendência** linear da demanda ao longo do tempo — algo que a Média Móvel Simples ([FCST201](/docs/cpaint/previsao-demanda/fcst201#médias-móveis-simples-mms)) não consegue fazer bem, pois trata todos os períodos com peso igual e não projeta a direção.
 </Callout>
 
+## 7. Quando a reta não serve: regressão logística
+
+A regressão linear responde **quanto**. Mas muitas perguntas do almoxarifado são de sim ou não: o estoque vai romper neste mês? O fornecedor vai entregar no prazo? Para essas, a reta dá respostas impossíveis, e a ferramenta certa é a **regressão logística**.
+
+O formato desta explicação, com uma única figura que se transforma a cada passo, foi inspirado no [reel sobre regressão linear e regressão logística](https://www.instagram.com/reel/DffCoBUDsNX/) da [Psicometria Online](https://www.instagram.com/psicometriaonline/), de Bruno Damásio. Use as setas ou os botões para avançar.
+
+<ExplicacaoLogistica />
+
+<Callout type="info" title="Dados ilustrativos">
+Os 18 meses do esquadrão são inventados para a explicação. A reta e a curva, porém, são ajustadas a eles de verdade: a reta por mínimos quadrados e a sigmoide por máxima verossimilhança.
+</Callout>
+
+### Por que a curva tem forma de S
+
+A curva não é escolhida a olho. Ela sai de uma pergunta: como pôr uma reta, que vai de $-\infty$ a $+\infty$, para prever uma chance, que vai de 0 a 1? A resposta é mudar a escala da chance em dois passos.
+
+| Escala | Fórmula | Vai de | Exemplo com $p = 0{,}8$ |
+| :-- | :-- | :-- | :-- |
+| Chance (probabilidade) | $p$ | 0 a 1 | 0,8 |
+| Razão de chances (*odds*) | $\dfrac{p}{1-p}$ | 0 a $+\infty$ | 4 (4 meses com ruptura para cada 1 sem) |
+| Logaritmo da razão (*logit*) | $\ln\dfrac{p}{1-p}$ | $-\infty$ a $+\infty$ | 1,39 |
+
+O *logit* tem o mesmo alcance de uma reta. Então a regressão logística é uma **reta na escala do logit**:
+
+$$
+\ln\frac{p}{1-p} = a + bx
+$$
+
+Isolando $p$, a reta volta para a escala da chance e se dobra na sigmoide:
+
+$$
+p = \frac{1}{1 + e^{-(a + bx)}}
+$$
+
+Quando $a + bx$ é muito negativo, $p$ encosta em 0; quando é muito positivo, encosta em 1. Nunca passa de nenhum dos dois.
+
+### Lendo o coeficiente $b$
+
+Na regressão linear, $b$ é quanto $y$ muda por unidade de $x$. Na logística, $b$ age sobre a razão de chances: cada unidade a mais de $x$ **multiplica** a razão de chances por $e^{b}$.
+
+No exemplo, $b = 0{,}0247$ por hora de voo. Cem horas a mais multiplicam a razão de chances de ruptura por $e^{100 \times 0{,}0247} \approx 11{,}8$.
+
+### Como se estimam $a$ e $b$
+
+Não há fórmula fechada como a da seção 6. Os coeficientes são os que tornam **mais provável** o histórico observado (máxima verossimilhança), encontrados por iteração. Na prática:
+
+- **Excel**: Solver maximizando a soma de $y\ln p + (1-y)\ln(1-p)$, com $a$ e $b$ como células variáveis.
+- **R**: `glm(rompeu ~ horas, family = binomial)`.
+- **Python**: `statsmodels.formula.api.logit("rompeu ~ horas", dados).fit()`.
+
+<Callout type="info" title="Aplicação em Gestão de Estoques">
+A chance de **não** romper num ciclo de reposição é o nível de serviço do ciclo, o mesmo usado no cálculo do estoque de segurança ([LOGI201](/docs/cpaint/previsao-demanda/logi201)). A regressão logística mede, a partir do histórico, como essa chance muda com um fator observável: horas de voo, lead time, estoque no momento do pedido. Lembre que, como na [inferência causal](/docs/cpaint/previsao-demanda/inferencia-causal), prever bem não prova que o fator causa a ruptura.
+</Callout>
+
 ## Materiais de Consulta
 
 - **ANDERSON, David R. et al.** *Estatística Aplicada a Administração e Economia.* Cengage, 2019. Cap. 14 — Regressão Linear Simples.
 - **HANKE, John E.; WICHERN, Dean W.** *Business Forecasting.* Pearson. Cap. 6 — Regression with Time Series Data.
+- **HOSMER, David W.; LEMESHOW, Stanley; STURDIVANT, Rodney X.** *Applied Logistic Regression.* 3. ed. Hoboken: Wiley, 2013. DOI: [10.1002/9781118548387](https://doi.org/10.1002/9781118548387).
+- **PSICOMETRIA ONLINE (Bruno Damásio).** [Nota ou passou/não passou? Essa pergunta define qual regressão você deve usar](https://www.instagram.com/reel/DffCoBUDsNX/). Instagram, [@psicometriaonline](https://www.instagram.com/psicometriaonline/). Vídeo que inspirou a seção 7 e o formato do passo a passo. A adaptação ao esquadrão, os dados e os ajustes são próprios.
 - Conexão: [STAT101 — Correlação](/docs/cpaint/previsao-demanda/stat101#correlação-e-causalidade) | [Inferência Causal](/docs/cpaint/previsao-demanda/inferencia-causal) | [FCST201 — Métodos de Previsão](/docs/cpaint/previsao-demanda/fcst201)

@@ -5,6 +5,7 @@ import { Badge } from "@/components/badge"
 import { ComparadorMetodos } from "@/components/comparador-metodos"
 import { FigmaDeck, YouTube } from "@/components/embed"
 import { ExplicacaoCausal } from "@/components/explicacao-causal"
+import { ExplicacaoLogistica } from "@/components/explicacao-logistica"
 import { Mermaid } from "@/components/mermaid"
 import { SimuladorCausal } from "@/components/simulador-causal"
 
@@ -15,6 +16,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
 		Badge,
 		ComparadorMetodos,
 		ExplicacaoCausal,
+		ExplicacaoLogistica,
 		SimuladorCausal,
 		FigmaDeck,
 		YouTube,
