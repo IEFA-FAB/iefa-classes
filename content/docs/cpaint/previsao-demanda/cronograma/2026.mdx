@@ -10,31 +10,28 @@ Este cronograma utiliza uma abordagem de **aprendizado entrelaçado**, onde conc
 
 ```mermaid
 gantt
-    title Fluxo de Aprendizado - Previsão de Demanda
+    title Fluxo de Aprendizado - Previsão de Demanda (aulas dadas)
     dateFormat YYYY-MM-DD
     axisFormat %d/%m
-    excludes weekends
 
-    section Fundamentos (Fev-Abr)
-    DATA201 Qualidade de Dados               :done, qd, 2026-02-20, 1d
-    STAT101 Estatística Básica              :done, stat, 2026-03-18, 14d
-    FCST201 Introdução Previsão             :done, fcst1, 2026-03-18, 2d
-    DATA201 Análise Exploratória             :done, ana, 2026-04-01, 2d
+    section Dados e Estatística
+    Bancos de Dados                          :done, bd, 2026-02-20, 1d
+    STAT101 Estatística e EDA                :done, stat, 2026-03-18, 2026-04-10
+    DATA201 Storytelling                     :done, story, 2026-04-16, 1d
 
-    section Estoque e Ciclos (Abr-Mai)
-    LOGI201 Gestão de Estoque                :log, 2026-04-01, 40d
-    FCST201 Métodos Avançados               :fcst2, 2026-05-14, 9d
+    section Estoque
+    LOGI201 Parâmetros, Curvas e EOQ         :done, log, 2026-04-16, 2026-04-29
 
-    section Otimização (Mai-Jun)
-    ROUT301 Grafos e Rotas                   :opt, 2026-05-28, 6d
-
-    section Projeto Final (Jun-Ago)
-    Workshop Integrado                      :crit, proj, 2026-06-03, 30d
+    section Previsão
+    FCST201 Ponderada e SES                  :done, fcst1, 2026-04-30, 1d
+    Prova                                    :milestone, prova, 2026-05-07, 0d
+    FCST201 Regressão e Decomposição         :done, fcst2, 2026-05-12, 1d
+    Decomposição e Silver-Meal               :done, sm, 2026-06-03, 1d
 ```
 
 ## Calendário Detalhado
 
-### Módulo 1: Qualidade de Dados e Banco de Dados — 20/02 (Sex)
+### Módulo 1: Introdução aos Bancos de Dados — 20/02 (Sex)
 
 <Callout type="info" title="Material da Aula">
 [Ver Apresentação no Figma](https://www.figma.com/deck/9mIUKmeNBUUnt8li7uDfx6) · [Página da Aula](/docs/cpaint/previsao-demanda/aulas/2026/modulo-01)
@@ -44,9 +41,11 @@ gantt
 
 | Matéria | Tópico | Tipo |
 | :------ | :---------------------------------------- | :--- |
-| [DATA201](/docs/cpaint/previsao-demanda/data201) | **Conceito**: Qualidade de Dados | <Badge variant="note">Teoria</Badge> |
-| [DATA201](/docs/cpaint/previsao-demanda/data201) | **Conceito**: Estruturação de Banco de Dados | <Badge variant="note">Teoria</Badge> |
-| [DATA201](/docs/cpaint/previsao-demanda/data201) | **Conceito**: Normalização 1NF e 2NF | <Badge variant="tip">Teoria+Prática</Badge> |
+| Workshop | **Motivação**: Eficiência é trabalho sobre tempo gasto; enquete "por que aprender planilhas" | <Badge variant="note">Teoria</Badge> |
+| [DATA201](/docs/cpaint/previsao-demanda/data201) | **Qualidade de Dados**: O que deu errado na planilha: espaço depois do número, vírgula no lugar do ponto e texto na coluna de cálculo | <Badge variant="note">Teoria</Badge> |
+| [DATA201](/docs/cpaint/previsao-demanda/data201) | **Conceito**: Banco de dados estruturado relacional: entidades, esquema fixo e tipos (INT, FLOAT, VARCHAR e os tipos do Google Sheets) | <Badge variant="note">Teoria</Badge> |
+| [DATA201](/docs/cpaint/previsao-demanda/data201) | **Conceito**: Chaves primárias e estrangeiras e normalização (dados sem duplicidade) | <Badge variant="note">Teoria</Badge> |
+| Workshop | **Prática**: Da situação inicial à situação final, reorganizando uma planilha de vendas em tabelas relacionadas | <Badge variant="tip">Prática</Badge> |
 
 </div>
 
@@ -62,9 +61,11 @@ gantt
 
 | Matéria | Tópico | Tipo |
 | :------ | :---------------------------------------- | :--- |
-| [STAT101](/docs/cpaint/previsao-demanda/stat101) | **Conceito**: Escalas de Mensuração (Stevens) e Tendência Central (Média, Mediana) | <Badge variant="note">Teoria+Prática</Badge> |
-| [FCST201](/docs/cpaint/previsao-demanda/fcst201) | **Aplicação**: O método de Médias Móveis Simples | <Badge variant="tip">Teoria+Prática</Badge> |
-| [EXCL101](/docs/cpaint/previsao-demanda/excl101) | **Ferramenta**: Construindo previsão por média no Excel | <Badge variant="success">Lab</Badge> |
+| Workshop | **Abertura**: A trilha, as disciplinas e a estratégia (PBL, conceito e prática, ferramentas e documentação) | <Badge variant="note">Teoria</Badge> |
+| [STAT101](/docs/cpaint/previsao-demanda/stat101) | **Conceito**: Média e Mediana: quem sente o valor extremo; métodos de agregação | <Badge variant="note">Teoria</Badge> |
+| [FCST201](/docs/cpaint/previsao-demanda/fcst201) | **Conceito**: Erro Absoluto Médio (MAE) e Erro Quadrático Médio (MSE) para comparar média e mediana | <Badge variant="note">Teoria</Badge> |
+| [EXCL101](/docs/cpaint/previsao-demanda/excl101) | **Ferramenta**: Desafio PETR4 no Google Sheets com `GOOGLEFINANCE`, `AVERAGE` e `MEDIAN` | <Badge variant="success">Lab</Badge> |
+| [FCST201](/docs/cpaint/previsao-demanda/fcst201) | **Aplicação**: Média e mediana progressivas e médias móveis de 5 e de 20 dias | <Badge variant="tip">Teoria+Prática</Badge> |
 
 </div>
 
@@ -80,15 +81,18 @@ gantt
 
 | Matéria | Tópico | Tipo |
 | :------ | :---------------------------------------- | :--- |
-| [STAT101](/docs/cpaint/previsao-demanda/stat101) | **Conceito**: Dispersão (Desvio Padrão e Erro Padrão) e Normal | <Badge variant="note">Teoria</Badge> |
-| [LOGI201](/docs/cpaint/previsao-demanda/logi201) | **Aplicação**: Estoque de Segurança (protegendo da variação) | <Badge variant="tip">Teoria+Prática</Badge> |
-| [EXCL101](/docs/cpaint/previsao-demanda/excl101) | **Ferramenta**: Calculadora de Estoque de Segurança | <Badge variant="success">Lab</Badge> |
+| Workshop | **Desafio**: Confiabilidade no estoque, com itens críticos (99%) e pouco relevantes, entrega mensal ou semanal | <Badge variant="success">Caso</Badge> |
+| [STAT101](/docs/cpaint/previsao-demanda/stat101) | **Conceito**: A média é suficiente? Mesma média, dispersões diferentes; desvio padrão pela analogia do alvo | <Badge variant="note">Teoria</Badge> |
+| [STAT101](/docs/cpaint/previsao-demanda/stat101) | **Conceito**: Distribuição Normal e escore Z como tradutor do nível de serviço (95% ≈ 1,65; 90% ≈ 1,28) | <Badge variant="note">Teoria</Badge> |
+| [LOGI201](/docs/cpaint/previsao-demanda/logi201) | **Conceito**: Nível de Serviço: alvo maior, menor chance de ruptura e maior chance de cair fora | <Badge variant="note">Teoria</Badge> |
+| [EXCL101](/docs/cpaint/previsao-demanda/excl101) | **Ferramenta**: `INV.NORMP` no Google Sheets para obter o Z | <Badge variant="success">Lab</Badge> |
+| [LOGI201](/docs/cpaint/previsao-demanda/logi201) | **Aplicação**: Estoque de Segurança, da demanda no lead time a `z·σ·√t`, inclusive com variação do lead time | <Badge variant="tip">Teoria+Prática</Badge> |
 
 </div>
 
 ---
 
-### Módulo 4: Análise de Dados e Ciclos — 01/04 (Qua)
+### Módulo 4: Outliers, Hipótese Nula e EDA — 01/04 (Qua)
 
 <Callout type="info" title="Material da Aula">
 [Ver Apresentação no Figma](https://www.figma.com/deck/OcMDlkqgmlvAL8bagbmJDH) · [Página da Aula](/docs/cpaint/previsao-demanda/aulas/2026/modulo-04)
@@ -98,17 +102,18 @@ gantt
 
 | Matéria | Tópico | Tipo |
 | :------ | :---------------------------------------- | :--- |
-| [STAT101](/docs/cpaint/previsao-demanda/stat101) | **Conceito**: Outliers e Hipótese Nula (Intuição) | <Badge variant="note">Teoria</Badge> |
-| [DATA201](/docs/cpaint/previsao-demanda/data201) | **Aplicação**: EDA - Identificando anomalias na demanda | <Badge variant="tip">Prática</Badge> |
-| [LOGI201](/docs/cpaint/previsao-demanda/logi201) | **Visualização**: Padrão Dente de Serra (Ciclos de estoque) | <Badge variant="note">Teoria</Badge> |
-| Workshop | Discussão de Caso Real | <Badge variant="success">Dinâmica</Badge> |
-| [LOGI201](/docs/cpaint/previsao-demanda/logi201) | **Conceito**: Ponto de Reposição (Quando pedir?) | <Badge variant="note">Teoria</Badge> |
+| [STAT101](/docs/cpaint/previsao-demanda/stat101) | **Conceito**: Outliers, quando um número estranho deve mudar a previsão (SISUB: ignorar, investigar, corrigir, rever ou antecipar) | <Badge variant="note">Teoria</Badge> |
+| [STAT101](/docs/cpaint/previsao-demanda/stat101) | **Conceito**: Teste de hipótese: 10 desvios na Normal, Tchebychev, H0 e H1 e a senhora que tomava chá (Fisher, 1920) | <Badge variant="note">Teoria</Badge> |
+| [STAT101](/docs/cpaint/previsao-demanda/stat101) | **Intuições**: Outlier não se apaga, se classifica; a hipótese nula não é verdade, é hipótese | <Badge variant="note">Teoria</Badge> |
+| Workshop | **Desafio**: O Fantasma Logístico do Esquadrão Desdobrado (rações operacionais, 52 semanas) | <Badge variant="success">Caso</Badge> |
+| [DATA201](/docs/cpaint/previsao-demanda/data201) | **Aplicação**: EDA (Tukey, 1977) e boxplot; Cruzex, feriado prolongado e 7 de Setembro como eventos conhecidos | <Badge variant="tip">Prática</Badge> |
+| [LOGI201](/docs/cpaint/previsao-demanda/logi201) | **Visualização**: Dente de Serra e a projeção que antecipa a ruptura ("o problema é não perceber que o zero está vindo") | <Badge variant="note">Teoria</Badge> |
 
 </div>
 
 ---
 
-### Módulo 5: Sazonalidade e Segmentação — 09/04 (Qui)
+### Módulo 5: Beer Game, Decomposição e Pareto — 09/04 (Qui)
 
 <Callout type="info" title="Material da Aula">
 [Ver Apresentação no Figma](https://www.figma.com/deck/6xGaKDPl2AKIYtwsd5plMR) · [Página da Aula](/docs/cpaint/previsao-demanda/aulas/2026/modulo-05)
@@ -118,22 +123,17 @@ gantt
 
 | Matéria | Tópico | Tipo |
 | :------ | :---------------------------------------- | :--- |
-| [FCST201](/docs/cpaint/previsao-demanda/fcst201) | **Impacto**: Erro de Previsão vs. Ruptura de Estoque | <Badge variant="tip">Teoria+Prática</Badge> |
-| Workshop | **Simulação**: O custo da falta (Stockout game) | <Badge variant="success">Dinâmica</Badge> |
-| [LOGI201](/docs/cpaint/previsao-demanda/logi201) | **Emergência**: Custo de Falta vs. Custo de Sobra — trade-off explorado via Beer Game | <Badge variant="note">Teoria</Badge> |
-| [LOGI201](/docs/cpaint/previsao-demanda/logi201) | **Emergência**: Nível de Serviço — intuição construída pelos resultados do jogo | <Badge variant="note">Teoria</Badge> |
-| [STAT101](/docs/cpaint/previsao-demanda/stat101) | **Conceito**: Correlação e Causalidade | <Badge variant="note">Teoria</Badge> |
-| [DATA201](/docs/cpaint/previsao-demanda/data201) | **Conceito**: Decomposição de Séries (Tendência/Sazonalidade) | <Badge variant="note">Teoria</Badge> |
-| [FCST201](/docs/cpaint/previsao-demanda/fcst201) | **Aplicação**: Ajustando previsões para Sazonalidade | <Badge variant="tip">Prática</Badge> |
-| [DATA201](/docs/cpaint/previsao-demanda/data201) | **Conceito**: Princípio de Pareto (80/20) | <Badge variant="note">Teoria</Badge> |
-| [LOGI201](/docs/cpaint/previsao-demanda/logi201) | **Aplicação**: Curva ABC para Gestão de Estoque | <Badge variant="tip">Prática</Badge> |
-| [EXCL101](/docs/cpaint/previsao-demanda/excl101) | **Ferramenta**: Construindo a Curva ABC no Excel | <Badge variant="success">Lab</Badge> |
+| Workshop | **Simulação**: Beer Game do Kraken, cinco elos da UCI ao fabricante em 15 semanas (Forrester, MIT) | <Badge variant="success">Dinâmica</Badge> |
+| [LOGI201](/docs/cpaint/previsao-demanda/logi201) | **Emergência**: Quem pediu e quem ficou com mais: erro de previsão, ruptura e custo de falta vs. custo de sobra | <Badge variant="note">Teoria</Badge> |
+| [DATA201](/docs/cpaint/previsao-demanda/data201) | **Conceito**: Composição e decomposição de séries (Aristóteles e Descartes): tendência, sazonalidade, ciclo, outliers e resíduo | <Badge variant="note">Teoria</Badge> |
+| [STAT101](/docs/cpaint/previsao-demanda/stat101) | **Conceito**: Teste em 5 etapas: ADF e valor-p, FAC (Yule, 1926), periodograma, z-score e Shapiro-Wilk | <Badge variant="note">Teoria</Badge> |
+| [DATA201](/docs/cpaint/previsao-demanda/data201) | **Conceito**: Princípio de Pareto (1896), nem tudo tem a mesma importância | <Badge variant="note">Teoria</Badge> |
 
 </div>
 
 ---
 
-### Módulo 6: Comunicação e Consolidação I — 16/04 (Qui)
+### Módulo 6: Storytelling com Dados — 16/04 (Qui)
 
 <Callout type="info" title="Material da Aula">
 [Ver Apresentação no Figma](https://www.figma.com/deck/t9czIV0eyIEVlIYm2rhSmU) · [Página da Aula](/docs/cpaint/previsao-demanda/aulas/2026/modulo-06)
@@ -143,15 +143,17 @@ gantt
 
 | Matéria | Tópico | Tipo |
 | :------ | :---------------------------------------- | :--- |
-| [DATA201](/docs/cpaint/previsao-demanda/data201) | **Conceito**: Visualização de Dados Eficiente | <Badge variant="note">Teoria</Badge> |
-| [DATA201](/docs/cpaint/previsao-demanda/data201) | **Técnica**: Data Storytelling para Gestores | <Badge variant="tip">Prática</Badge> |
-| Workshop | **Atividade**: Apresentação de Resultados (Mock) | <Badge variant="success">Dinâmica</Badge> |
+| [DATA201](/docs/cpaint/previsao-demanda/data201) | **Conceito**: Dados, análise, previsão e tomada de decisão | <Badge variant="note">Teoria</Badge> |
+| Workshop | **Caso**: Propagandas de celular com eixo cortado e dados diferentes | <Badge variant="success">Dinâmica</Badge> |
+| [DATA201](/docs/cpaint/previsao-demanda/data201) | **Visualização**: Da tabela ao gráfico, da série ruidosa a um número; KPI e painel | <Badge variant="note">Teoria</Badge> |
+| [DATA201](/docs/cpaint/previsao-demanda/data201) | **Conceito**: Erros do storytelling: meia história, prolixidade e falta de atenção | <Badge variant="note">Teoria</Badge> |
+| [DATA201](/docs/cpaint/previsao-demanda/data201) | **Técnica**: SCQA (Barbara Minto) e Contexto, Insight e Recomendação (Nancy Duarte) | <Badge variant="tip">Prática</Badge> |
 
 </div>
 
 ---
 
-### Módulo 7: Gestão de Suprimentos Avançada — 16/04 (Qui)
+### Módulo 7: Parâmetros de Estoque e Causa Raiz — 16/04 (Qui)
 
 <Callout type="info" title="Material da Aula">
 [Ver Apresentação no Figma](https://www.figma.com/deck/NgxsJBoZBDQbhMrKiuJ85r) · [Página da Aula](/docs/cpaint/previsao-demanda/aulas/2026/modulo-07)
@@ -161,15 +163,11 @@ gantt
 
 | Matéria | Tópico | Tipo |
 | :------ | :---------------------------------------- | :--- |
-| [LOGI201](/docs/cpaint/previsao-demanda/logi201) | **Revisão**: Parâmetros de Estoque (ROP, ES) | <Badge variant="caution">Revisão</Badge> |
-| [LOGI201](/docs/cpaint/previsao-demanda/logi201) | **Conceito**: Lead Time e Variabilidade de Fornecimento | <Badge variant="note">Teoria</Badge> |
-| [LOGI201](/docs/cpaint/previsao-demanda/logi201) | **Aplicação**: Impacto do Lead Time no ROP | <Badge variant="tip">Prática</Badge> |
-| Workshop | Estudo de Caso: Ruptura na Base Aérea | <Badge variant="success">Caso</Badge> |
-| Workshop | Análise de Causa Raiz | <Badge variant="tip">Prática</Badge> |
-| [LOGI201](/docs/cpaint/previsao-demanda/logi201) | **Conceito**: Nível de Serviço — significado estatístico e operacional | <Badge variant="note">Teoria</Badge> |
-| [LOGI201](/docs/cpaint/previsao-demanda/logi201) | **Aplicação**: Custo de Falta vs. Custo de Sobra — quantificação dentro do estudo de caso | <Badge variant="tip">Prática</Badge> |
-| [LOGI201](/docs/cpaint/previsao-demanda/logi201) | **Debate**: Risco vs. Custo — trade-offs gerenciais na Força Aérea | <Badge variant="success">Dinâmica</Badge> |
-| Workshop | Apresentação de Soluções do Caso | <Badge variant="success">Dinâmica</Badge> |
+| [LOGI201](/docs/cpaint/previsao-demanda/logi201) | **Conceito**: Perfil de consumo: consumo médio e desvio padrão | <Badge variant="note">Teoria</Badge> |
+| [LOGI201](/docs/cpaint/previsao-demanda/logi201) | **Conceito**: Ponto de Ressuprimento (ROP) = demanda no lead time + estoque de segurança | <Badge variant="note">Teoria</Badge> |
+| [LOGI201](/docs/cpaint/previsao-demanda/logi201) | **Conceito**: Estoque de Segurança com variabilidade da demanda e do lead time | <Badge variant="note">Teoria</Badge> |
+| [LOGI201](/docs/cpaint/previsao-demanda/logi201) | **Ferramenta**: Diagrama de Ishikawa: peças atrasadas e a causa raiz | <Badge variant="tip">Prática</Badge> |
+| [Prática](/docs/cpaint/previsao-demanda/pratica-modulo7) | **Caso**: Coronel Davy Jones e o GAP do Fim do Mundo | <Badge variant="success">Caso</Badge> |
 
 </div>
 
@@ -185,9 +183,8 @@ gantt
 
 | Matéria | Tópico | Tipo |
 | :------ | :---------------------------------------- | :--- |
-| [LOGI201](/docs/cpaint/previsao-demanda/logi201) | **Abertura**: Feedback da Prática do Módulo 7 — pontos de atenção e acertos por cenário | <Badge variant="caution">Revisão</Badge> |
-| [LOGI201](/docs/cpaint/previsao-demanda/logi201) | **Conceito**: Curva de Suprimento | <Badge variant="note">Teoria</Badge> |
-| [LOGI201](/docs/cpaint/previsao-demanda/logi201) | **Aplicação**: Análise de propostas de fornecedores com base nos parâmetros calculados | <Badge variant="tip">Prática</Badge> |
+| [LOGI201](/docs/cpaint/previsao-demanda/logi201) | **Abertura**: Retomada do caso Davy Jones e da Prática do Módulo 7 | <Badge variant="caution">Revisão</Badge> |
+| [LOGI201](/docs/cpaint/previsao-demanda/logi201) | **Conceito**: Curvas de suprimento e de demanda e o deslocamento da demanda (Q = a + bP) | <Badge variant="note">Teoria</Badge> |
 
 </div>
 
@@ -203,18 +200,17 @@ gantt
 
 | Matéria | Tópico | Tipo |
 | :------ | :---------------------------------------- | :--- |
-| [LOGI201](/docs/cpaint/previsao-demanda/logi201) | **Conceito**: Custos de Pedido vs. Custos de Posse | <Badge variant="note">Teoria</Badge> |
-| [LOGI201](/docs/cpaint/previsao-demanda/logi201) | **Modelo**: EOQ (Lote Econômico de Compra) | <Badge variant="note">Teoria</Badge> |
-| [EXCL101](/docs/cpaint/previsao-demanda/excl101) | **Ferramenta**: Calculadora EOQ e Sensibilidade | <Badge variant="success">Lab</Badge> |
+| [LOGI201](/docs/cpaint/previsao-demanda/logi201) | **Conceito**: Ciclo da compra pública: empenho, pedido, liquidação e recebimento | <Badge variant="note">Teoria</Badge> |
+| [LOGI201](/docs/cpaint/previsao-demanda/logi201) | **Conceito**: Custos de Pedido vs. Custos de Posse (regra prática de 20 a 30% do valor ao ano) | <Badge variant="note">Teoria</Badge> |
+| [LOGI201](/docs/cpaint/previsao-demanda/logi201) | **Modelo**: EOQ (Harris, 1913): fórmula, curva de custo total e premissas | <Badge variant="note">Teoria</Badge> |
 | [LOGI201](/docs/cpaint/previsao-demanda/logi201) | **Conceito**: KPIs Logísticos (Giro, Cobertura) | <Badge variant="note">Teoria</Badge> |
-| [DATA201](/docs/cpaint/previsao-demanda/data201) | **Aplicação**: Dashboard de KPIs de Estoque | <Badge variant="tip">Prática</Badge> |
-| Workshop | Análise de Saúde do Estoque (Dataset Real) | <Badge variant="success">Dinâmica</Badge> |
+| Workshop | **Orientações**: Prova de 07/05 e a curva de nota por percentual de acerto | <Badge variant="caution">Revisão</Badge> |
 
 </div>
 
 ---
 
-### Módulo 10: Previsão Avançada — 30/04 (Qui)
+### Módulo 10: Média Ponderada e Suavização Exponencial — 30/04 (Qui)
 
 <Callout type="info" title="Material da Aula">
 [Ver Apresentação no Figma](https://www.figma.com/deck/gLPoZjGYas4mbsME9LaTuR) · [Página da Aula](/docs/cpaint/previsao-demanda/aulas/2026/modulo-10)
@@ -224,19 +220,17 @@ gantt
 
 | Matéria | Tópico | Tipo |
 | :------ | :---------------------------------------- | :--- |
-| [FCST201](/docs/cpaint/previsao-demanda/fcst201) | **Conceito**: Limitações da Média Móvel | <Badge variant="note">Teoria</Badge> |
-| [FCST201](/docs/cpaint/previsao-demanda/fcst201) | **Intro**: Média Móvel Ponderada | <Badge variant="note">Teoria</Badge> |
-| [FCST201](/docs/cpaint/previsao-demanda/fcst201) | **Aplicação**: Definindo pesos para dados recentes | <Badge variant="tip">Prática</Badge> |
-| Workshop | Competição de Previsão (Ponderada vs Simples) | <Badge variant="success">Dinâmica</Badge> |
-| [FCST201](/docs/cpaint/previsao-demanda/fcst201) | **Conceito**: Suavização Exponencial Simples (SES) | <Badge variant="note">Teoria</Badge> |
-| [FCST201](/docs/cpaint/previsao-demanda/fcst201) | **Aplicação**: O parâmetro Alpha | <Badge variant="tip">Prática</Badge> |
-| [EXCL101](/docs/cpaint/previsao-demanda/excl101) | **Ferramenta**: Implementando SES no Excel | <Badge variant="success">Lab</Badge> |
+| [Prática](/docs/cpaint/previsao-demanda/pratica-modulos10-11) | **Desafio**: Operação Ordem do Império | <Badge variant="success">Caso</Badge> |
+| [FCST201](/docs/cpaint/previsao-demanda/fcst201) | **Conceito**: Limitações da Média Móvel diante de um degrau na demanda: peso igual, atraso e sensibilidade à janela | <Badge variant="note">Teoria</Badge> |
+| [FCST201](/docs/cpaint/previsao-demanda/fcst201) | **Conceito**: Média Móvel Ponderada (0,4; 0,3; 0,2; 0,1), informações diferentes com pesos diferentes | <Badge variant="note">Teoria</Badge> |
+| [FCST201](/docs/cpaint/previsao-demanda/fcst201) | **Conceito**: Suavização Exponencial Simples (Brown, 1950) e a recursividade pela progressão aritmética | <Badge variant="note">Teoria</Badge> |
+| [FCST201](/docs/cpaint/previsao-demanda/fcst201) | **Contexto**: Das médias à astronomia, à economia e ao aprendizado de máquina | <Badge variant="note">Teoria</Badge> |
 
 </div>
 
 ---
 
-### Módulo 11: Regressão Linear e Decomposição — 12/05 (Ter)
+### Módulo 11: Regressão Linear — 12/05 (Ter)
 
 <Callout type="info" title="Material da Aula">
 [Ver Apresentação no Figma](https://www.figma.com/deck/pu2uBKDI7DwtmGj8C2Mei5) · [Página da Aula](/docs/cpaint/previsao-demanda/aulas/2026/modulo-11)
@@ -246,12 +240,10 @@ gantt
 
 | Matéria | Tópico | Tipo |
 | :------ | :---------------------------------------- | :--- |
-| [FCST201](/docs/cpaint/previsao-demanda/fcst201) | **Conceito**: Erro de previsão, MM3 vs. MM5 e erro quadrático médio (MSE) | <Badge variant="note">Teoria</Badge> |
-| [STAT101](/docs/cpaint/previsao-demanda/stat101) | **Conceito**: Regressão Linear Simples — Intuição e Equação | <Badge variant="note">Teoria</Badge> |
-| [FCST201](/docs/cpaint/previsao-demanda/fcst201) | **Aplicação**: Previsão por Tendência com Regressão | <Badge variant="tip">Prática</Badge> |
-| [EXCL101](/docs/cpaint/previsao-demanda/excl101) | **Ferramenta**: Linha de Tendência e PROJ.LIN no Excel | <Badge variant="success">Lab</Badge> |
-| [DATA201](/docs/cpaint/previsao-demanda/data201) | **Conceito**: Decomposição de Séries Temporais (Tendência + Sazonalidade + Resíduo) | <Badge variant="note">Teoria</Badge> |
-| [EXCL101](/docs/cpaint/previsao-demanda/excl101) | **Ferramenta**: Decomposição passo-a-passo no Excel | <Badge variant="success">Lab</Badge> |
+| [Prática](/docs/cpaint/previsao-demanda/pratica-modulos10-11) | **Desafio**: Deduzir a regressão linear e a exponencial e aplicar a decomposição | <Badge variant="success">Caso</Badge> |
+| [FCST201](/docs/cpaint/previsao-demanda/fcst201) | **Conceito**: Tipos e causas de erro, erro de observação; MM3 vs. MM5 e erro quadrático médio (MSE) | <Badge variant="note">Teoria</Badge> |
+| [REGR201](/docs/cpaint/previsao-demanda/regr201) | **Conceito**: Regressão Linear Simples (Gauss, 1795): da média como linha de base à reta A + Bx pelo ponto médio | <Badge variant="note">Teoria</Badge> |
+| [EXCL101](/docs/cpaint/previsao-demanda/excl101) | **Ferramenta**: `INTERCEPT`, `SLOPE`, `FORECAST` e `RSQ` (R²) no Google Sheets | <Badge variant="success">Lab</Badge> |
 
 </div>
 
@@ -267,7 +259,7 @@ gantt
 
 | Matéria | Tópico | Tipo |
 | :------ | :---------------------------------------- | :--- |
-| [FCST201](/docs/cpaint/previsao-demanda/fcst201) | **Aplicação**: Decomposição de uma série em situação real | <Badge variant="tip">Prática</Badge> |
+| [FCST201](/docs/cpaint/previsao-demanda/fcst201) | **Aplicação**: Decomposição das séries GEL-01 e BRC-04 do GAP do Fim do Mundo | <Badge variant="tip">Prática</Badge> |
 | [LOGI201](/docs/cpaint/previsao-demanda/logi201) | **Conceito**: Demanda discreta e variável, onde o lote econômico deixa de servir | <Badge variant="note">Teoria</Badge> |
 | [LOGI201](/docs/cpaint/previsao-demanda/logi201) | **Modelo**: Heurística de Silver-Meal | <Badge variant="note">Teoria</Badge> |
 | Workshop | **Caso**: Troca da roupa de cama de um hotel, mês a mês | <Badge variant="success">Dinâmica</Badge> |

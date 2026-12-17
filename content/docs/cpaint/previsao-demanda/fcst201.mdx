@@ -36,15 +36,14 @@ Ao final desta matéria, o aluno deverá ser capaz de:
 
 | Módulo | Tópico | Tipo |
 | :------ | :---------------------------------------- | :--- |
-| [Módulo 2](/docs/cpaint/previsao-demanda/cronograma/2026) | O método de Médias Móveis Simples | Teoria+Prática |
-| [Módulo 5](/docs/cpaint/previsao-demanda/cronograma/2026) | Erro de Previsão vs. Ruptura de Estoque | Teoria+Prática |
-| [Módulo 5](/docs/cpaint/previsao-demanda/cronograma/2026) | Ajustando previsões para Sazonalidade | Prática |
-| [Módulo 10](/docs/cpaint/previsao-demanda/cronograma/2026) | Limitações da Média Móvel; Média Móvel Ponderada | Teoria+Prática |
-| [Módulo 10](/docs/cpaint/previsao-demanda/cronograma/2026) | Definindo pesos para dados recentes | Prática |
-| [Módulo 10](/docs/cpaint/previsao-demanda/cronograma/2026) | Suavização Exponencial Simples (SES) | Teoria+Prática |
-| [Módulo 10](/docs/cpaint/previsao-demanda/cronograma/2026) | O parâmetro Alpha | Prática |
-| [Módulo 11](/docs/cpaint/previsao-demanda/cronograma/2026) | Erro de previsão e MSE | Teoria |
-| [Módulo 12](/docs/cpaint/previsao-demanda/cronograma/2026) | Decomposição de uma série em situação real | Prática |
+| [Módulo 2](/docs/cpaint/previsao-demanda/cronograma/2026) | Erro Absoluto Médio (MAE) e Erro Quadrático Médio (MSE) para comparar média e mediana | Teoria |
+| [Módulo 2](/docs/cpaint/previsao-demanda/cronograma/2026) | Média e mediana progressivas e médias móveis de 5 e de 20 dias | Teoria+Prática |
+| [Módulo 10](/docs/cpaint/previsao-demanda/cronograma/2026) | Limitações da Média Móvel diante de um degrau na demanda: peso igual, atraso e sensibilidade à janela | Teoria |
+| [Módulo 10](/docs/cpaint/previsao-demanda/cronograma/2026) | Média Móvel Ponderada (0,4; 0,3; 0,2; 0,1), informações diferentes com pesos diferentes | Teoria |
+| [Módulo 10](/docs/cpaint/previsao-demanda/cronograma/2026) | Suavização Exponencial Simples (Brown, 1950) e a recursividade pela progressão aritmética | Teoria |
+| [Módulo 10](/docs/cpaint/previsao-demanda/cronograma/2026) | Das médias à astronomia, à economia e ao aprendizado de máquina | Teoria |
+| [Módulo 11](/docs/cpaint/previsao-demanda/cronograma/2026) | Tipos e causas de erro, erro de observação; MM3 vs. MM5 e erro quadrático médio (MSE) | Teoria |
+| [Módulo 12](/docs/cpaint/previsao-demanda/cronograma/2026) | Decomposição das séries GEL-01 e BRC-04 do GAP do Fim do Mundo | Prática |
 
 ## Tópicos Abordados
 
@@ -55,6 +54,22 @@ Ao final desta matéria, o aluno deverá ser capaz de:
 - **Longo prazo** (anos): Estratégico — capacidade de armazém, negociação de acordos.
 
 > **Regra prática**: quanto maior o horizonte, menor a acurácia esperada — projete a incerteza junto com a previsão.
+
+### Método Ingênuo (Naïve)
+
+- **Por que o nome**: *naïve* é "ingênuo" em inglês (palavra vinda do francês). O método supõe, de forma deliberadamente simples, que nada vai mudar. Não estima média, tendência nem parâmetro.
+- **Ingênuo**: a previsão do próximo período é a última demanda observada. Se o esquadrão consumiu 62 filtros neste mês, a previsão para o próximo é 62.
+- **Ingênuo sazonal**: a previsão é a demanda do mesmo período no ciclo anterior. A previsão de março deste ano é o consumo de março do ano passado.
+- **Fórmulas**: `F(t+1) = D(t)` e, no sazonal, `F(t+1) = D(t+1-m)`, em que *m* é o tamanho do ciclo (12 para dados mensais com ciclo anual).
+- **Ligação com os demais**: é a MMS com *n* = 1 e a SES com α = 1. Os métodos seguintes partem dele e acrescentam memória do passado para filtrar o ruído.
+
+<Callout type="info" title="Por que começar pelo mais simples">
+O ingênuo é a **linha de base**. Qualquer método mais elaborado precisa ter erro menor que o dele na mesma série; se não tiver, a complexidade não compensa o trabalho. Em séries que se comportam como passeio aleatório, como câmbio e preços de mercado, ele é difícil de vencer. Em demanda estável com ruído, perde para as médias, porque repete também o ruído do último período. A medida **MASE** formaliza essa comparação (ver [Métricas de Erro](#métricas-de-erro)).
+</Callout>
+
+<Callout type="note" title="Ingênuo em outros contextos">
+O adjetivo aparece com o mesmo sentido de simplificação deliberada em outros métodos. O classificador **Naive Bayes** supõe que as variáveis são independentes entre si, o que quase nunca é verdade, e ainda assim funciona bem em muitos problemas. Na [Prática Tormenta](/docs/cpaint/previsao-demanda/pratica-tormenta), a **política ingênua** (lote fixo pelo EOQ com demanda média) é a referência contra a qual se mede o ganho da previsão.
+</Callout>
 
 ### Médias Móveis Simples (MMS)
 
@@ -97,6 +112,7 @@ SES usa **todos** os dados históricos (com peso decrescente); MMS usa apenas os
 | **MAD** (Erro Médio Absoluto) | `Σ|Real - Prev| / n` | Unidade original. Fácil de explicar. |
 | **MSE** (Erro Quadrático Médio) | `Σ(Real - Prev)² / n` | Penaliza erros grandes. Usado na otimização. |
 | **MAPE** (Erro Percentual Médio Absoluto) | `Σ|Real - Prev| / Real × 100 / n` | Em %. Permite comparar itens de escalas diferentes. |
+| **MASE** (Erro Absoluto Médio Escalonado) | `MAD do modelo / MAD do ingênuo no histórico` | Abaixo de 1, o modelo supera o ingênuo; acima de 1, perde para ele. Não depende da escala do item. |
 
 > **MAPE < 10%** é considerado excelente na maioria dos contextos de suprimento.
 
@@ -120,7 +136,7 @@ SES usa **todos** os dados históricos (com peso decrescente); MMS usa apenas os
 -   Validação: testar se o modelo funciona em dados não vistos.
 -   Conceito: Passado perfeito ≠ Futuro garantido.
 
--   **Modelos Ingênuos**: Último valor, Média histórica — úteis como linha de base para comparação.
+-   **Modelos Ingênuos**: último valor e mesmo período do ciclo anterior, usados como linha de base. Ver [Método Ingênuo (Naïve)](#método-ingênuo-naïve).
 -   **Horizontes de Previsão**: Curto vs. Longo prazo.
 -   **Comparação justa**: mesma série, mesmo ajuste e mesmas medidas para todos. Ver [Comparação de Métodos e Modelos](/docs/cpaint/previsao-demanda/comparacao-metodos).
 
@@ -135,6 +151,7 @@ SES usa **todos** os dados históricos (com peso decrescente); MMS usa apenas os
 
 -   Livro: "Business Forecasting" - Hanke & Wichern.
 -   Ferramenta: Solver do Excel para otimização de parâmetros.
+-   Artigo: HYNDMAN, Rob J.; KOEHLER, Anne B. Another look at measures of forecast accuracy. *International Journal of Forecasting*, v. 22, n. 4, p. 679-688, 2006. DOI: [10.1016/j.ijforecast.2006.03.001](https://doi.org/10.1016/j.ijforecast.2006.03.001). Origem da MASE.
 
 ## Avaliação
 
