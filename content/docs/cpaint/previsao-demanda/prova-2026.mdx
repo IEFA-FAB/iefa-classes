@@ -1,0 +1,312 @@
+---
+title: "Prova 2026 — O Almoxarifado do Fim do Mundo"
+description: Prova de Previsão de Demanda e Gestão de Estoques aplicada em 07/05/2026 à Turma Ártemis, com dados, questões, gabarito comentado e resultados agregados.
+icon: ClipboardCheck
+---
+
+<img
+  src="/modulo_7_pr%C3%A1tica/DOM_GAPFM.png"
+  alt="Distintivo de Organização Militar — Grupamento de Apoio do Fim do Mundo"
+  style={{display:'block',margin:'2rem auto 0.5rem',maxWidth:'180px'}}
+/>
+
+Prova de **Previsão de Demanda e Gestão de Estoques** (LOG201) aplicada em **07/05/2026** à Turma Ártemis. A prova segue os [Preceitos de Avaliação](/docs/cpaint/previsao-demanda/preceitos-avaliacao): cenário operacional, blocos com dados de entrada próprios, questões objetivas e planilha como evidência do raciocínio.
+
+<Callout title="Como usar esta página">
+Para treinar, baixe a planilha, resolva as questões e só depois abra o [gabarito comentado](#gabarito-comentado). Os [resultados](#resultados-da-turma) são agregados: nenhuma nota individual, nome ou número de aluno aparece aqui.
+</Callout>
+
+## O cenário
+
+O Coronel Aviador Davy Jones, piloto do Flying Dutchman e comandante do Grupamento de Apoio do Fim do Mundo, nomeou você chefe do almoxarifado. A unidade enfrenta decisões de compra mal calibradas: itens críticos parecem confortáveis após grandes compras, mas rompem porque os pedidos são iniciados tarde diante de lead time longo e variável. Ao mesmo tempo, itens pouco críticos acumulam estoque por compras às cegas.
+
+A missão é reconstruir consumo, lead time, entregas a menor, custos, estoque de segurança, ROP, LEC, estoque máximo esperado e custos relevantes **usando apenas os dados brutos**.
+
+| Item | Descrição | Criticidade | Nível de serviço recomendado |
+|:--|:--|:--|:--|
+| **G1-MUST** | Filtro hidráulico crítico do Flying Dutchman | must-have | acima de 95% |
+| **G1-NICE** | Capa protetora auxiliar de baixa criticidade | nice-to-have | entre 80% e 90% |
+
+## Dados
+
+<a
+  href="/prova_2026/prova_log201_almoxarifado_aluno.xlsx"
+  download
+  style={{display:'inline-block',padding:'0.5rem 1rem',border:'1px solid var(--color-fd-border)',borderRadius:'0.5rem',fontWeight:600,textDecoration:'none'}}
+>
+  Baixar a planilha da prova (.xlsx)
+</a>
+
+| Aba | Conteúdo |
+|:--|:--|
+| `Enunciado` | Narrativa, objetivos e os comandos da atividade |
+| `Cadastro_Itens` | Estoque inicial de referência, custo unitário e nível de serviço recomendado |
+| `Estoque_Diario` | 700 dias por item (01/02/2024 a 31/12/2025): quantidade recebida e estoque de fechamento |
+| `Pedidos_Fornecedor` | Data do pedido, data do recebimento, quantidade pedida e recebida |
+| `Custos` | Componentes de H (perda, instalação, pessoal) e de S (frete, administrativo) |
+| `Respostas` | Quadro de respostas e os dados de entrada dos blocos G2 e G3 |
+
+<Callout type="warn" title="O consumo não está no histórico">
+O consumo diário precisa ser reconstruído: **consumo = estoque anterior + entradas − estoque de fechamento**. No primeiro dia, o estoque anterior é o estoque inicial de referência. Em ruptura, o consumo reconstruído representa a saída observada, não necessariamente a demanda total real.
+</Callout>
+
+## Estrutura da prova
+
+A prova tem **85 questões e 91 pontos**: cada questão vale 1 ponto, exceto o bloco de Verdadeiro ou Falso, que vale 7.
+
+| Bloco | O que o aluno faz | Dados de entrada | Questões |
+|:--|:--|:--|:--|
+| **G1** | Calcula demanda, lead time, nível de serviço, Z, H e S a partir dos dados brutos | Planilha | MUST 2 a 22 · NICE 37 a 57 |
+| **G2** | Calcula ES, ROP e LEC | Parâmetros fornecidos na aba `Respostas` | MUST 23 a 28 · NICE 58 a 63 |
+| **G3** | Calcula estoque máximo, estoque médio e custos anuais | Parâmetros fornecidos na aba `Respostas` | MUST 29 a 36 · NICE 64 a 71 |
+| **Noções gerais** | Julga assertivas e interpreta situações do almoxarifado | Enunciado | 72 a 86 |
+
+Os blocos G2 e G3 **não usam os resultados de G1**. Cada um traz os próprios parâmetros, o que aplica o [Preceito 7, Não Propagação de Erro](/docs/cpaint/previsao-demanda/preceitos-avaliacao#7-não-propagação-de-erro): quem errou o desvio padrão em G1 ainda pode acertar o estoque de segurança em G2.
+
+### Parâmetros fornecidos para G2 e G3
+
+| Bloco | d (un/dia) | σd | D (un/ano) | LT (dias) | σLT | NS | Z | H (R$) | S (R$) | ES | ROP | LEC |
+|:--|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| G2-MUST | 5,51 | 3,04 | 2.011,90 | 34,00 | 3,00 | 98% | 2,054 | 40,00 | 1.078,33 | | | |
+| G2-NICE | 1,56 | 1,12 | 569,51 | 15,20 | 1,92 | 78% | 0,772 | 2,90 | 253,00 | | | |
+| G3-MUST | 5,40 | 2,78 | 1.969,92 | 36,33 | 2,52 | 98% | 2,054 | 41,84 | 1.115,00 | 44,26 | 240,35 | 324,03 |
+| G3-NICE | 1,55 | 0,92 | 567,48 | 15,80 | 2,39 | 78% | 0,772 | 3,05 | 264,60 | 4,02 | 28,58 | 313,58 |
+
+## Questões
+
+**Instruções gerais:** responda os itens numéricos com **2 casas decimais**, salvo indicação em contrário; o **Z** vai com **3 casas decimais**. Para cada valor numérico, a questão seguinte pede a **unidade correta**. Valores monetários vão sem R$, no padrão 00.000,00. A questão 1 é a identificação do aluno.
+
+### Blocos G1, G2 e G3
+
+As perguntas são as mesmas para os dois itens; muda apenas o número da questão.
+
+| Pergunta | MUST | NICE | Alternativas de unidade |
+|:--|:-:|:-:|:--|
+| Demanda média diária (G1) | 2 · 3 | 37 · 38 | unidades/dia · unidades/mês · unidades/ano · pedidos/dia |
+| Desvio padrão da demanda diária (G1) | 4 · 5 | 39 · 40 | unidades/dia · unidades²/dia · dias · adimensional |
+| Variância da demanda diária (G1) | 6 · 7 | 41 · 42 | unidades²/dia² · unidades/dia · unidades²/dia · adimensional |
+| Demanda anual estimada (G1) | 8 · 9 | 43 · 44 | unidades/ano · unidades/dia · pedidos/ano · unidades/mês |
+| Lead time médio (G1) | 10 · 11 | 45 · 46 | dias · unidades · semanas · horas |
+| Desvio padrão do lead time (G1) | 12 · 13 | 47 · 48 | dias · unidades/dia · dias² · adimensional |
+| Variância do lead time (G1) | 14 · 15 | 49 · 50 | dias² · dias · unidades/dia · adimensional |
+| Nível de serviço adequado à criticidade do item (G1) | 16 | 51 | 68% · 78% · 88% · 98% |
+| Z do nível de serviço, 3 casas (G1) | 17 · 18 | 52 · 53 | adimensional · % · unidades · desvios padrão |
+| H, custo de manutenção unitário (G1) | 19 · 20 | 54 · 55 | R$ por unidade/ano · R$ por pedido · R$ por unidade · R$ por ano |
+| S, custo por pedido (G1) | 21 · 22 | 56 · 57 | R$ por pedido · R$ por unidade/ano · R$ por unidade · R$ por ano |
+| Estoque de segurança (G2) | 23 · 24 | 58 · 59 | unidades · unidades/dia · dias de cobertura · pedidos |
+| Ponto de reposição (G2) | 25 · 26 | 60 · 61 | unidades · unidades/dia · dias · pedidos |
+| Lote econômico de compra (G2) | 27 · 28 | 62 · 63 | unidades/pedido · unidades/dia · pedidos/ano · unidades/ano |
+| Estoque máximo esperado (G3) | 29 · 30 | 64 · 65 | unidades · unidades/dia · pedidos · R$ por ano |
+| Estoque médio aproximado (G3) | 31 · 32 | 66 · 67 | unidades · unidades/dia · unidades/ano · pedidos |
+| Custo anual de posse (G3) | 33 · 34 | 68 · 69 | R$ por ano · R$ por pedido · R$ por unidade/ano · R$ por mês |
+| Custo anual de pedidos (G3) | 35 · 36 | 70 · 71 | R$ por ano · R$ por pedido · R$ por unidade/ano · R$ por mês |
+
+### Noções gerais de Previsão de Demanda
+
+**72. Verdadeiro ou Falso (7 pontos).** Julgue as assertivas.
+
+| | Assertiva |
+|:-:|:--|
+| a | Separar corretamente cadastro mestre do item e registros de movimentação ajuda a análise, porque reduz a mistura entre atributos do produto e consumo diário. |
+| b | Se ETH-01 e LUM-02 apresentam alta nos mesmos meses, isso já basta para concluir que o consumo de um provoca o consumo do outro. |
+| c | Quanto maior a janela da média móvel simples, mais sensível ela fica às mudanças recentes da demanda. |
+| d | O estoque de segurança funciona como proteção contra incertezas de consumo e/ou ressuprimento; ele não substitui o planejamento de compras. |
+| e | Buscar nível de serviço de 100% é sempre a melhor escolha, mesmo quando o custo de manter estoque aumenta bastante. |
+| f | Em um briefing logístico, a seleção dos dados deve apoiar a decisão a ser tomada, e não apenas despejar todas as informações disponíveis. |
+| g | Quando o lead time é alto e instável, a necessidade de planejar com antecedência tende a diminuir, inclusive para itens críticos. |
+
+**73. Média móvel no almoxarifado.** Se o histórico do Éter Hidráulico (ETH-01) estiver relativamente regular, sem sazonalidade marcada e sem tendência persistente, a média móvel simples tende a ser mais adequada quando:
+(a) há crescimento forte e contínuo da demanda; (b) o consumo oscila em torno de um patamar relativamente estável; (c) existem vários eventos atípicos ainda sem tratamento; (d) não existe histórico de consumo do item.
+
+**74. Outlier no histórico de consumo.** No histórico diário da Válvula de Pressão (VLV-11), aparece um único consumo de 50 unidades, enquanto os demais dias ficam entre 3 e 5. Qual medida-resumo tende a sofrer menos influência desse ponto extremo?
+(a) média aritmética; (b) mediana; (c) acumulado do período; (d) projeção anual de demanda.
+
+**75. Desvio padrão e estoque de segurança.** Dois itens têm a mesma demanda média diária. Se o Filtro de Névoa (FLT-21) apresenta desvio padrão 45 e a Junta de Vedação (JNT-05) apresenta desvio padrão 9, mantendo o mesmo nível de serviço, qual tende a precisar de maior colchão de segurança?
+(a) Junta de Vedação (JNT-05); (b) Filtro de Névoa (FLT-21); (c) ambos exigem o mesmo ES; (d) nenhum, porque só a média importa.
+
+**76. Tratamento de dado excepcional.** No histórico do Cartucho Criogênico (CRT-44), surge um dia com consumo de 45 unidades, muito acima do restante da série. Antes de usar esse dado na previsão, a conduta analítica mais adequada é:
+(a) excluir o registro sem verificar a origem; (b) manter o valor como normal por padrão; (c) apurar a causa e então decidir se se trata de rotina ou exceção; (d) trocar o valor diretamente pela média histórica.
+
+**77. Padrão dente de serra.** No esquema clássico de reposição em "dente de serra", como a curva de estoque normalmente se apresenta ao longo do tempo?
+(a) nível de estoque invariável durante todo o período; (b) queda apenas na data em que a compra é emitida; (c) redução gradual pelo consumo e salto de reposição na chegada do lote; (d) expansão contínua sem limite.
+
+**78. Significado do ROP.** Quando o sistema emite um alerta ao atingir 183 unidades de Éter Hidráulico, o ponto de reposição (ROP) está definindo principalmente:
+(a) o momento de emitir um novo pedido de reposição; (b) o tamanho ideal do lote de compra; (c) o fornecedor preferencial do item; (d) o custo unitário do material.
+
+**79. Significado do LEC.** Ao justificar um pedido de 174 unidades em vez de um valor "redondo", o lote econômico de compra (LEC) está sendo usado para definir principalmente:
+(a) o tamanho do lote a ser comprado; (b) o instante em que a compra deve ser disparada; (c) o fornecedor que deve receber o pedido; (d) o preço unitário negociado.
+
+**80. Sazonalidade.** Se a demanda do Módulo de Navegação (NAV-18) cresce repetidamente em certos períodos do calendário, qual padrão isso sugere?
+(a) amortização; (b) sazonalidade; (c) custo de preparação; (d) relação causal obrigatória.
+
+**81. Nível de serviço para item must-have.** Para um item cuja indisponibilidade interrompe a operação, a política mais defensável tende a ser:
+(a) aceitar nível de serviço inferior ao de itens secundários; (b) comprar somente depois de zerar o saldo; (c) trabalhar com nível de serviço mais alto, mesmo com maior custo de estocagem; (d) dispensar o cálculo do estoque de segurança.
+
+**82. Equilíbrio do LEC.** Na lógica do LEC, o ponto de equilíbrio procurado está principalmente entre:
+(a) média e mediana; (b) despesas anuais de pedido e de manutenção/posse; (c) correlação e causalidade; (d) preço unitário e desvio padrão apenas.
+
+**83. Lotes crescentes sem aumento de consumo.** Se um item pouco crítico passa a ser comprado em lotes cada vez maiores, sem aumento proporcional do consumo, o indício mais provável é:
+(a) política eficiente de ressuprimento; (b) sazonalidade mandatória da demanda; (c) ausência de estoque de segurança; (d) estoque acima do necessário, com capital preso sem necessidade.
+
+**84. Diagnóstico de ruptura.** No histórico de estoque da Bomba Auxiliar (BMB-31), você identifica 12 dias consecutivos com estoque zero. Ao apresentar o Diagrama de Ishikawa ao Coronel, qual das causas abaixo **não** seria uma hipótese razoável para a ruptura?
+(a) lead time do fornecedor maior que o previsto; (b) ponto de reposição subdimensionado; (c) pico inesperado de consumo por exercício não programado; (d) o item ter preço unitário baixo.
+
+**85. Interpretação do estoque de segurança.** Você calculou um estoque de segurança de 41 unidades para o Éter Hidráulico e de 5 unidades para a Luminária Náutica. O novo almoxarife pergunta por que a diferença é tão grande. A explicação mais completa é:
+(a) o Éter Hidráulico é mais caro; (b) a Luminária Náutica tem lead time zero; (c) o ES depende da variabilidade da demanda, da variabilidade do lead time e do nível de serviço, todos maiores para o item must-have; (d) é um valor arbitrário definido pelo Coronel.
+
+**86. Custo da prontidão.** O Coronel Davy Jones pergunta: "Quanto custa manter essa prontidão logística?" Você responde que, para o Éter Hidráulico, o custo anual de posse foi R$ 10.083,52 e o de pedidos foi R$ 6.856,91. O Coronel então questiona: "Dá para reduzir o custo de posse pela metade?" A consequência mais provável de reduzir drasticamente o estoque médio seria:
+(a) nenhuma, pois estoque médio não afeta custo de posse; (b) redução proporcional do custo de pedidos também; (c) aumento do risco de ruptura e possível comprometimento da prontidão operacional; (d) aumento automático do lead time do fornecedor.
+
+---
+
+## Gabarito comentado
+
+### Bloco G1: dos dados brutos aos parâmetros
+
+<Steps>
+<Step>
+
+**Reconstruir o consumo.** Para cada dia, consumo = fechamento do dia anterior + recebido no dia − fechamento do dia. O primeiro dia parte do estoque inicial de referência (710 para o MUST, 340 para o NICE). São 700 valores de consumo por item.
+
+</Step>
+<Step>
+
+**Resumir a demanda.** Média e desvio padrão **amostral** dos 700 consumos (`MÉDIA` e `DESVPAD.A`); a variância é o quadrado do desvio padrão; a demanda anual é a média diária × 365.
+
+</Step>
+<Step>
+
+**Medir o lead time.** Lead time de cada pedido = data do recebimento − data do pedido. MUST: 36, 35, 38 e 30 dias. NICE: 21, 18, 22, 19, 25, 20, 17 e 15 dias. Média e desvio padrão amostral desses valores.
+
+</Step>
+<Step>
+
+**Escolher o nível de serviço e o Z.** O cadastro recomenda mais de 95% para o must-have e entre 80% e 90% para o nice-to-have: 98% e 88%. Z = `INV.NORMP.N(nível de serviço)` no Excel em português (`NORM.S.INV` em inglês), não a tabela aproximada.
+
+</Step>
+<Step>
+
+**Montar H e S.** H = perda + instalação + pessoal, por unidade e por ano. S = frete + custo administrativo, por pedido.
+
+</Step>
+</Steps>
+
+| Questão (MUST · NICE) | Campo | G1-MUST | G1-NICE | Unidade |
+|:--|:--|--:|--:|:--|
+| 2 · 37 | Demanda média diária | 4,10 | 0,72 | unidades/dia |
+| 4 · 39 | Desvio padrão da demanda | 2,43 | 0,77 | unidades/dia |
+| 6 · 41 | Variância da demanda | 5,90 | 0,59 | unidades²/dia² |
+| 8 · 43 | Demanda anual | 1.495,46 | 262,80 | unidades/ano |
+| 10 · 45 | Lead time médio | 34,75 | 19,63 | dias |
+| 12 · 47 | Desvio padrão do lead time | 3,40 | 3,11 | dias |
+| 14 · 49 | Variância do lead time | 11,58 | 9,70 | dias² |
+| 16 · 51 | Nível de serviço | 98% | 88% | |
+| 17 · 52 | Z | 2,054 | 1,175 | adimensional |
+| 19 · 54 | H = perda + instalação + pessoal | 39,60 + 23,00 + 16,00 = 78,60 | 4,56 + 9,80 + 7,40 = 21,76 | R$ por unidade/ano |
+| 21 · 56 | S = frete + administrativo | 530 + 270 = 800,00 | 165 + 100 = 265,00 | R$ por pedido |
+
+<Callout type="info" title="Por que o Z é adimensional">
+Z = (x − μ) / σ divide duas grandezas de mesma unidade, e a unidade se cancela. "Desvios padrão" diz o que o Z conta, não a unidade em que ele é medido. Pela mesma lógica, a variância carrega a unidade ao quadrado (unidades²/dia²), e o desvio padrão volta à unidade original.
+</Callout>
+
+### Bloco G2: estoque de segurança, ROP e LEC
+
+Com demanda e lead time variáveis:
+
+- **ES** = Z · √(LT · σd² + d² · σLT²)
+- **ROP** = d · LT + ES
+- **LEC** = √(2 · D · S / H)
+
+| Questão (MUST · NICE) | Campo | G2-MUST | G2-NICE | Unidade |
+|:--|:--|--:|--:|:--|
+| 23 · 58 | ES | 2,054 · √(314,21 + 273,24) = **49,78** | 0,772 · √(19,07 + 8,97) = **4,09** | unidades |
+| 25 · 60 | ROP | 5,51 · 34 + 49,78 = **237,12** | 1,56 · 15,2 + 4,09 = **27,80** | unidades |
+| 27 · 62 | LEC | √(2 · 2.011,90 · 1.078,33 / 40) = **329,35** | √(2 · 569,51 · 253 / 2,90) = **315,23** | unidades/pedido |
+
+### Bloco G3: estoques e custos anuais
+
+- **Estoque máximo esperado** = ES + LEC
+- **Estoque médio aproximado** = ES + LEC / 2
+- **Custo anual de posse** = estoque médio · H
+- **Custo anual de pedidos** = (D / LEC) · S
+
+| Questão (MUST · NICE) | Campo | G3-MUST | G3-NICE | Unidade |
+|:--|:--|--:|--:|:--|
+| 29 · 64 | Estoque máximo | 44,26 + 324,03 = **368,29** | 4,02 + 313,58 = **317,60** | unidades |
+| 31 · 66 | Estoque médio | 44,26 + 162,015 = **206,28** | 4,02 + 156,79 = **160,81** | unidades |
+| 33 · 68 | Custo anual de posse | 206,275 · 41,84 = **8.630,55** | 160,81 · 3,05 = **490,47** | R$ por ano |
+| 35 · 70 | Custo anual de pedidos | (1.969,92 / 324,03) · 1.115 = **6.778,57** | (567,48 / 313,58) · 264,60 = **478,84** | R$ por ano |
+
+### O que os dados mostram ao Coronel
+
+| | G1-MUST | G1-NICE |
+|:--|:--|:--|
+| **Sintoma** | 64 dias com estoque zero | Estoque nunca zera e termina em 3.278 unidades, quase dez vezes o inicial |
+| **Causa** | Pedidos iniciados tarde diante de lead time longo (34,75 dias) e variável | Lotes crescentes (238 → 618 unidades) sem aumento de consumo (0,72 un/dia) |
+| **Entrega a menor** | PED-MUST-002: 848 pedidas, 706 recebidas | PED-NICE-005: 462 pedidas, 430 recebidas |
+| **Decisão** | Pedir ao atingir o ROP, monitorar o saldo antes da ruptura e negociar lead time | Reduzir o lote, espaçar as compras e liberar o capital imobilizado |
+
+A prova separa **quando pedir** (ROP) de **quanto pedir** (LEC): o item crítico rompe por pedir tarde, o pouco crítico sobra por pedir demais.
+
+### Noções gerais
+
+| Questão | Resposta | Justificativa |
+|:-:|:-:|:--|
+| 72 | V F F V F V F | (b) correlação não prova causalidade; (c) janela maior suaviza e reage mais devagar; (e) 100% tem custo que cresce sem limite; (g) lead time alto e instável exige **mais** antecedência |
+| 73 | b | A média móvel simples supõe um patamar estável, sem tendência |
+| 74 | b | A mediana depende da posição, não do valor extremo |
+| 75 | b | Maior desvio padrão da demanda, maior ES para o mesmo Z |
+| 76 | c | Exceção ou rotina se decide pela causa, não pelo valor |
+| 77 | c | Consumo desce a curva, a chegada do lote a levanta |
+| 78 | a | ROP responde **quando** pedir |
+| 79 | a | LEC responde **quanto** pedir |
+| 80 | b | Repetição no calendário é sazonalidade |
+| 81 | c | Item que para a operação justifica o custo de estoque maior |
+| 82 | b | O LEC iguala custo anual de pedir e custo anual de manter |
+| 83 | d | Lote cresce, consumo não: capital parado |
+| 84 | d | Preço unitário baixo não explica falta de estoque |
+| 85 | c | O ES combina variabilidade da demanda, do lead time e o nível de serviço |
+| 86 | c | Menos estoque médio, menos colchão contra a incerteza |
+
+---
+
+## Resultados da turma
+
+<Callout type="info" title="Privacidade">
+Somente estatísticas da turma. Nenhum nome, número de aluno ou nota individual é publicado.
+</Callout>
+
+**43 alunos** fizeram a prova. A nota final aplica a curva não linear do [Preceito 9](/docs/cpaint/previsao-demanda/preceitos-avaliacao#9-redução-de-viés-de-nota):
+
+**nota = 10 · (pontos / 91)<sup>0,515</sup>**
+
+| Medida | Pontos (de 91) | Nota final (de 10) |
+|:--|--:|--:|
+| Média | 87,07 (95,7%) | 9,77 |
+| Mediana | 88,0 | 9,83 |
+| Desvio padrão | 3,34 | 0,19 |
+| Mínimo | 76,0 | 9,11 |
+| Nota máxima | 91,0 | 10,00 (7 alunos) |
+
+| Faixa de pontos | Alunos |
+|:--|--:|
+| 90 a 91 | 11 |
+| 85 a 89,9 | 22 |
+| 80 a 84,9 | 9 |
+| abaixo de 80 | 1 |
+
+A consistência interna da prova foi **α de Cronbach = 0,71**. Das 85 questões, **29 tiveram 100% de acerto**, entre elas a 74 e todas as de 76 a 84. Respostas numéricas com diferença de arredondamento foram revistas uma a uma.
+
+### Onde a turma mais errou
+
+| Questão | Assunto | Acerto | Resposta errada mais comum |
+|:--|:--|--:|:--|
+| 18 e 53 | Unidade do Z | 63% | "desvios padrão" (16 alunos em cada) |
+| 34 | Unidade do custo anual de posse (MUST) | 79% | "R$ por unidade/ano", a unidade de H |
+| 69 | Unidade do custo anual de posse (NICE) | 81% | "R$ por unidade/ano", a unidade de H |
+| 52 | Z do item NICE | 85% | 0,772, o Z de 78%, que é o dado do bloco G2, em vez de 88% |
+| 7 | Unidade da variância da demanda | 86% | "unidades²/dia" |
+| 51 | Nível de serviço do item NICE | 86% | 78% |
+| 20 | Unidade de H | 88% | "R$ por unidade" |
+
+Exceto o Z do item NICE, todos os cálculos tiveram acerto acima de 90%. O que separou as notas foi **a leitura das unidades**: o Z como grandeza adimensional, o custo de posse por ano (estoque médio vezes H) confundido com o próprio H, e a variância com a unidade do tempo ao quadrado. É o ponto a reforçar nas próximas turmas.
